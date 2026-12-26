@@ -470,8 +470,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     title: "Bachelor’s Degree in Information Technology and Computer Science",
     organization: "Sinai University",
     location: "Kantara East, Egypt",
-    startDate: "2019",
-    endDate: "2024",
+    startDate: "Sep 2019",
+    endDate: "Feb 2024",
     description:
       "Studied computer science, information technology, programming, databases, software engineering, data science, and statistics, building a strong foundation for working with data and solving technical problems.",
     highlights: [
@@ -486,7 +486,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     title: "Customer Service Representative — TUI UK Account",
     organization: "Teleperformance",
     location: "5th Settlement, Egypt",
-    startDate: "January 2026",
+    startDate: "Jan 2026",
     endDate: "May 2026",
     description:
       "Handled UK customer requests related to holiday reservations, cancellations, refunds, and booking modifications while maintaining accuracy and service quality.",
