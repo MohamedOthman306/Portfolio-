@@ -1,179 +1,346 @@
-import { Project, PROJECTS } from '../data/projects';
+import { useEffect, useState } from 'react';
+import { CASE_STUDIES, CaseStudy } from '../data/projects';
 import './Projects.css';
 
+interface ScreenshotItem {
+  id: string;
+  src: string;
+  title: string;
+  caption: string;
+}
+
+interface ProjectDisplayConfig {
+  id: string;
+  title: string;
+  paragraph: string;
+  metrics: { value: string; label: string }[];
+  screenshots: ScreenshotItem[];
+  videoUrl?: string;
+  videoLabel?: string;
+  mirrored?: boolean;
+}
+
+const PROJECT_DISPLAY: Record<string, ProjectDisplayConfig> = {
+  'corporacion-favorita': {
+    id: 'corporacion-favorita',
+    title: 'Corporación Favorita',
+    paragraph:
+      "Every week, a grocery retailer has to decide how much of each item to put on each shelf. Too little means lost sales; too much means waste. With 4,036 items across 54 stores, one rule can't fit all. This project turns more than four years of sales history into one trusted view of when demand peaks, where the forecast falls short, and which 443 high-volume, unpredictable items planners should review first.",
+    metrics: [
+      { value: '54', label: 'Stores' },
+      { value: '4,036', label: 'Items' },
+      { value: '443', label: 'Priority items' },
+    ],
+    screenshots: [
+      {
+        id: 'fav-overview',
+        src: '/projects/favorita/overview.png',
+        title: 'Overview',
+        caption: "The network's sales at a glance.",
+      },
+      {
+        id: 'fav-demand',
+        src: '/projects/favorita/demand-analysis.png',
+        title: 'Demand Analysis',
+        caption: 'When demand peaks, including Sundays and December.',
+      },
+      {
+        id: 'fav-segmentation',
+        src: '/projects/favorita/item-segmentation.png',
+        title: 'Item Segmentation',
+        caption: 'Which items drive volume, and which are hard to predict.',
+      },
+      {
+        id: 'fav-forecast',
+        src: '/projects/favorita/forecast-analysis.png',
+        title: 'Forecast Analysis',
+        caption: 'Where the current forecast misses.',
+      },
+      {
+        id: 'fav-store',
+        src: '/projects/favorita/store-profile.png',
+        title: 'Store Profile',
+        caption: 'How stores differ from one another.',
+      },
+      {
+        id: 'fav-network',
+        src: '/projects/favorita/network-coverage.png',
+        title: 'Network Coverage',
+        caption: 'Which items sell in only some stores.',
+      },
+    ],
+    videoUrl: '/projects/favorita/agent-answering.mp4',
+    videoLabel: 'Watch AI assistant demo',
+    mirrored: false,
+  },
+  'mta-ridership': {
+    id: 'mta-ridership',
+    title: 'MTA Subway Ridership',
+    paragraph:
+      'After COVID, past ridership patterns were no longer a safe guide for planning. This project brings years of hourly subway data into one view of recovery, seasonal demand and the busiest stations, with a seven-day forecast to help planners look ahead.',
+    metrics: [
+      { value: '224M+', label: 'Hourly rows' },
+      { value: '428', label: 'Stations' },
+      { value: '70%', label: 'Recovery vs. pre-COVID' },
+    ],
+    screenshots: [
+      {
+        id: 'mta-overview',
+        src: '/projects/mta/overview.jpg',
+        title: 'Overview',
+        caption: 'How much ridership there is and how it changes.',
+      },
+      {
+        id: 'mta-covid',
+        src: '/projects/mta/covid-analysis.jpg',
+        title: 'COVID Impact',
+        caption: 'How far ridership has recovered.',
+      },
+      {
+        id: 'mta-seasonal',
+        src: '/projects/mta/seasonal-trend.jpg',
+        title: 'Seasonal Trends',
+        caption: 'How demand shifts across months, days and holidays.',
+      },
+      {
+        id: 'mta-geo',
+        src: '/projects/mta/geoanalysis.jpg',
+        title: 'Geographic Analysis',
+        caption: 'Where ridership is concentrated.',
+      },
+    ],
+    mirrored: true,
+  },
+};
+
+interface LightboxState {
+  type: 'image' | 'video';
+  src: string;
+  title: string;
+}
+
 export default function Projects() {
-  const featured = PROJECTS.find((p) => p.featured);
-  const others = PROJECTS.filter((p) => !p.featured);
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightbox]);
 
   return (
     <section id="projects" className="projects section section-dark">
       <div className="container">
-        <span className="section-label reveal-item" style={{ color: 'var(--mint)' }}>Case Studies</span>
-        <h2 className="display-md reveal-item" style={{ color: 'white', marginBottom: '1rem', maxWidth: 600 }}>
+        <span className="section-label reveal-item" style={{ color: 'var(--mint)' }}>
+          Case Studies
+        </span>
+        <h2
+          className="display-md reveal-item"
+          style={{ color: 'white', marginBottom: '3.5rem', maxWidth: 600 }}
+        >
           Selected analysis projects.
         </h2>
-        <p className="text-lg reveal-item" style={{ color: 'rgba(255,255,255,0.72)', marginBottom: '3.5rem', maxWidth: 600 }}>
-          Each project outlines a problem area, the data involved, and an analytical approach.
-        </p>
 
-        {/* Featured Project */}
-        {featured && (
-          <div className="projects__featured reveal-item" data-cursor="project">
-            <FeaturedProject project={featured} />
-          </div>
-        )}
-
-        {/* Other Projects Grid */}
-        <div className="projects__grid">
-          {others.map((project, i) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={i}
-            />
-          ))}
+        <div className="projects__list">
+          {CASE_STUDIES.map((study, index) => {
+            const display = PROJECT_DISPLAY[study.id];
+            if (!display) return null;
+            return (
+              <ProjectSplitRow
+                key={study.id}
+                study={study}
+                display={display}
+                index={index}
+                onOpenLightbox={setLightbox}
+              />
+            );
+          })}
         </div>
       </div>
+
+      {lightbox && (
+        <div
+          className="projects__lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.title}
+          onClick={() => setLightbox(null)}
+        >
+          <div
+            className="projects__lightbox-content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="projects__lightbox-close"
+              onClick={() => setLightbox(null)}
+              aria-label="Close preview"
+            >
+              ×
+            </button>
+
+            {lightbox.type === 'image' ? (
+              <img
+                src={lightbox.src}
+                alt={lightbox.title}
+                className="projects__lightbox-media"
+              />
+            ) : (
+              <video
+                src={lightbox.src}
+                controls
+                autoPlay
+                playsInline
+                className="projects__lightbox-media"
+              >
+                Your browser does not support HTML5 video playback.
+              </video>
+            )}
+
+            <p className="projects__lightbox-title font-mono">{lightbox.title}</p>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
 
-function FeaturedProject({ project }: { project: Project }) {
-  return (
-    <div className="projects__featured-card">
-      <div className="projects__featured-bg" style={{ background: `linear-gradient(135deg, ${project.color}22, ${project.color}08)` }} />
-
-      <div className="projects__featured-content">
-        <div className="projects__featured-info">
-          <span className="projects__featured-badge font-mono">{project.category}</span>
-          <h3 className="projects__featured-title">{project.title}</h3>
-          <p className="projects__featured-problem">{project.problem}</p>
-
-          <div className="projects__featured-insights">
-            <div className="projects__insight">
-              <span className="projects__insight-dot" style={{ background: project.color }} />
-              <span>{project.analysis}</span>
-            </div>
-          </div>
-
-          <div className="projects__featured-tools">
-            {project.tools.map((tool) => (
-              <span key={tool} className="projects__tool-tag font-mono">{tool}</span>
-            ))}
-          </div>
-
-          {/* Action CTAs */}
-          {(project.github || project.liveUrl) && <div className="projects__featured-links">
-            {project.github && (
-              <a href={project.github} target="_blank" rel="noopener noreferrer" className="projects__link" data-cursor="cta" aria-label={`View ${project.title} source code on GitHub`}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-                </svg>
-                <span>GitHub</span>
-              </a>
-            )}
-            {project.liveUrl && (
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="projects__link projects__link--live" data-cursor="cta" aria-label={`Open live dashboard for ${project.title}`}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
-                </svg>
-                <span>Live Dashboard</span>
-              </a>
-            )}
-          </div>}
-        </div>
-
-        <div className="projects__featured-visual">
-          <div className="projects__layer projects__layer--bg">
-            <div className="projects__dash-bg" />
-          </div>
-          <div className="projects__layer projects__layer--charts">
-            <div className="projects__dash-chart">
-              <div className="projects__dash-chart-title font-mono">Illustrative Chart</div>
-              <svg viewBox="0 0 200 80" className="projects__dash-svg">
-                <defs>
-                  <linearGradient id="featGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={project.color} stopOpacity="0.3" />
-                    <stop offset="100%" stopColor={project.color} stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <path d="M0,60 Q20,55 40,50 T80,35 T120,25 T160,18 T200,10" fill="none" stroke={project.color} strokeWidth="2" className="projects__dash-line" />
-                <path d="M0,60 Q20,55 40,50 T80,35 T120,25 T160,18 T200,10 L200,80 L0,80 Z" fill="url(#featGrad)" />
-              </svg>
-            </div>
-          </div>
-          <div className="projects__layer projects__layer--insight">
-            <div className="projects__dash-callout">
-              <span className="projects__dash-callout-icon">◉</span>
-              <span className="projects__dash-callout-text font-mono">Design Preview</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ProjectCard({
-  project,
+function ProjectSplitRow({
+  study,
+  display,
   index,
+  onOpenLightbox,
 }: {
-  project: Project;
+  study: CaseStudy;
+  display: ProjectDisplayConfig;
   index: number;
+  onOpenLightbox: (state: LightboxState) => void;
 }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeImage = display.screenshots[activeIndex] ?? display.screenshots[0];
+
   return (
-    <div
-      className="projects__card reveal-item"
-      style={{ '--reveal-delay': `${index * 0.12}s`, '--project-color': project.color } as React.CSSProperties}
+    <article
+      className={`projects__split reveal-item ${
+        display.mirrored ? 'projects__split--mirrored' : ''
+      }`}
+      style={{ '--reveal-delay': `${index * 0.08}s` } as React.CSSProperties}
     >
-      <div className="projects__card-header">
-        <span className="projects__card-category font-mono">{project.category}</span>
-        <h3 className="projects__card-title">{project.title}</h3>
-        <p className="projects__card-problem">{project.problem}</p>
+      {/* Text Column (40%) */}
+      <div className="projects__text">
+        <h3 className="projects__title">{display.title}</h3>
+        <p className="projects__summary">{display.paragraph}</p>
 
-        {/* Dataset source */}
-        <div style={{ marginBottom: '1rem', fontSize: '0.82rem', color: 'rgba(255,255,255,0.75)' }}>
-          <span className="font-mono" style={{ color: 'var(--blue-light)', fontSize: '0.72rem', display: 'block', marginBottom: '0.2rem', textTransform: 'uppercase' }}>
-            Dataset:
-          </span>
-          {project.dataset}
-        </div>
-
-        {/* Analysis focus */}
-        <div style={{ marginBottom: '1.25rem' }}>
-          <span className="font-mono" style={{ color: 'var(--mint)', fontSize: '0.72rem', display: 'block', marginBottom: '0.4rem', textTransform: 'uppercase' }}>
-            Analysis focus:
-          </span>
-          <p className="projects__card-problem">{project.analysis}</p>
-        </div>
-
-        {/* Tools */}
-        <div className="projects__card-tools-row" style={{ marginBottom: '1.5rem' }}>
-          {project.tools.map((tool) => (
-            <span key={tool} className="projects__tool-tag font-mono">{tool}</span>
+        <div className="projects__metrics">
+          {display.metrics.map((metric) => (
+            <div key={metric.label} className="projects__metric">
+              <span className="projects__metric-value">{metric.value}</span>
+              <span className="projects__metric-label font-mono">
+                {metric.label}
+              </span>
+            </div>
           ))}
         </div>
 
-        {/* Action Buttons */}
-        {(project.github || project.liveUrl) && <div className="projects__card-links">
-          {project.github && (
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="projects__link" data-cursor="cta" aria-label={`View ${project.title} source code on GitHub`}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+        <div className="projects__tools">
+          {study.tools.map((tool) => (
+            <span key={tool} className="projects__tool-tag font-mono">
+              {tool}
+            </span>
+          ))}
+        </div>
+
+        {display.videoUrl && (
+          <div className="projects__links">
+            <a
+              href={display.videoUrl}
+              className="projects__link projects__link--live"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenLightbox({
+                  type: 'video',
+                  src: display.videoUrl!,
+                  title: `${display.title} — AI assistant demo`,
+                });
+              }}
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M8 5v14l11-7z" />
               </svg>
-              <span>GitHub</span>
+              <span>{display.videoLabel}</span>
             </a>
-          )}
-          {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="projects__link projects__link--live" data-cursor="cta" aria-label={`Open live dashboard for ${project.title}`}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
-              </svg>
-              <span>Live</span>
-            </a>
-          )}
-        </div>}
+          </div>
+        )}
       </div>
-    </div>
+
+      {/* Media Column (60%) */}
+      {activeImage && (
+        <div className="projects__gallery">
+          <button
+            type="button"
+            className="projects__main-shot"
+            onClick={() =>
+              onOpenLightbox({
+                type: 'image',
+                src: activeImage.src,
+                title: `${activeImage.title}: ${activeImage.caption}`,
+              })
+            }
+            aria-label={`Open full preview of ${activeImage.title}`}
+          >
+            <img
+              src={activeImage.src}
+              alt={`${display.title} — ${activeImage.title}`}
+              className="projects__main-img"
+            />
+          </button>
+
+          <p className="projects__caption" aria-live="polite">
+            <span className="projects__caption-label">{activeImage.title}:</span>{' '}
+            {activeImage.caption}
+          </p>
+
+          {display.screenshots.length > 1 && (
+            <div
+              className="projects__thumbs"
+              role="tablist"
+              aria-label={`${display.title} screenshots`}
+            >
+              {display.screenshots.map((item, i) => {
+                const isActive = i === activeIndex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`projects__thumb ${isActive ? 'is-active' : ''}`}
+                    onClick={() => setActiveIndex(i)}
+                    aria-label={`Show ${item.title}`}
+                    title={item.title}
+                  >
+                    <img
+                      src={item.src}
+                      alt={item.title}
+                      className="projects__thumb-img"
+                      loading="lazy"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+    </article>
   );
 }

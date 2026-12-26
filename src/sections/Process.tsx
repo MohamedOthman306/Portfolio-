@@ -32,7 +32,7 @@ export default function Process() {
           <line x1="15" y1="22" x2="205" y2="22" stroke="var(--primary)" strokeWidth="0.5" strokeDasharray="3 3" opacity="0.12" />
           <line x1="15" y1="48" x2="205" y2="48" stroke="var(--primary)" strokeWidth="0.5" strokeDasharray="3 3" opacity="0.12" />
           <line x1="15" y1="74" x2="205" y2="74" stroke="var(--primary)" strokeWidth="0.5" strokeDasharray="3 3" opacity="0.12" />
-          
+
           {/* Scattered raw data points with tentative fragmented links */}
           <path d="M 32,62 L 68,36 L 110,66 L 152,32 L 188,52" stroke="var(--primary)" strokeWidth="1" strokeDasharray="2 3" opacity="0.28" />
           <circle cx="32" cy="62" r="2.5" fill="var(--primary)" opacity="0.45" />
@@ -40,11 +40,11 @@ export default function Process() {
           <circle cx="110" cy="66" r="2.5" fill="var(--primary)" opacity="0.45" />
           <circle cx="152" cy="32" r="3" fill="var(--primary)" opacity="0.6" />
           <circle cx="188" cy="52" r="2.5" fill="var(--primary)" opacity="0.45" />
-          
+
           {/* Raw outlier detection target */}
           <circle cx="90" cy="24" r="6" stroke="var(--highlight)" strokeWidth="1" strokeDasharray="2 2" opacity="0.65" className="workflow__graphic-pulse" />
           <circle cx="90" cy="24" r="2.2" fill="var(--highlight)" opacity="0.85" />
-          
+
           {/* Secondary noise points */}
           <circle cx="165" cy="74" r="2" fill="var(--primary)" opacity="0.3" />
           <circle cx="48" cy="78" r="1.5" fill="var(--primary)" opacity="0.25" />
@@ -72,12 +72,12 @@ export default function Process() {
           <line x1="140" y1="16" x2="140" y2="80" stroke="var(--secondary)" strokeWidth="0.75" opacity="0.16" />
           {/* Row divider */}
           <line x1="22" y1="57" x2="198" y2="57" stroke="var(--secondary)" strokeWidth="0.5" opacity="0.12" />
-          
+
           {/* Header capsules */}
           <rect x="34" y="23" width="34" height="4.5" rx="2" fill="var(--secondary)" opacity="0.55" />
           <rect x="94" y="23" width="34" height="4.5" rx="2" fill="var(--secondary)" opacity="0.55" />
           <rect x="152" y="23" width="32" height="4.5" rx="2" fill="var(--secondary)" opacity="0.55" />
-          
+
           {/* Cleansed verified data rows */}
           <circle cx="51" cy="46" r="2.5" fill="var(--primary)" opacity="0.55" />
           <circle cx="110" cy="46" r="2.5" fill="var(--secondary)" opacity="0.75" />
@@ -149,23 +149,23 @@ export default function Process() {
         <svg viewBox="0 0 220 95" fill="none" className="workflow__graphic-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           {/* Baseline reference */}
           <line x1="25" y1="74" x2="195" y2="74" stroke="var(--primary)" strokeWidth="0.75" opacity="0.15" />
-          
+
           {/* Forward decision trajectory */}
           <path d="M 30,74 Q 80,70 125,46 T 180,24" stroke="var(--highlight)" strokeWidth="2.25" strokeLinecap="round" opacity="0.9" />
-          
+
           {/* Vertical attribution drop line */}
           <line x1="180" y1="24" x2="180" y2="74" stroke="var(--highlight)" strokeWidth="0.75" strokeDasharray="2 3" opacity="0.35" />
-          
+
           {/* Stepping progression nodes */}
           <circle cx="30" cy="74" r="2.5" fill="var(--primary)" opacity="0.5" />
           <circle cx="85" cy="62" r="3" fill="var(--secondary)" opacity="0.7" />
           <circle cx="134" cy="42" r="3.5" fill="var(--secondary)" opacity="0.85" />
-          
+
           {/* Signature Payoff Decision Node */}
           <circle cx="180" cy="24" r="11" stroke="var(--highlight)" strokeWidth="1" strokeDasharray="3 3" opacity="0.55" className="workflow__payoff-ring" />
           <circle cx="180" cy="24" r="6" fill="var(--highlight)" />
           <circle cx="180" cy="24" r="2.2" fill="#ffffff" />
-          
+
           {/* Directional arrow forward */}
           <polygon points="186,19 194,24 186,29" fill="var(--highlight)" opacity="0.95" />
         </svg>
@@ -293,9 +293,8 @@ export default function Process() {
                     role="listitem"
                     tabIndex={0}
                     data-scroll-reveal
-                    className={`workflow__stage workflow__stage--${stage.stageKey} ${
-                      stage.isPayoff ? 'workflow__stage--payoff' : ''
-                    } ${isHovered ? 'workflow__stage--active' : ''}`}
+                    className={`workflow__stage workflow__stage--${stage.stageKey} ${stage.isPayoff ? 'workflow__stage--payoff' : ''
+                      } ${isHovered ? 'workflow__stage--active' : ''}`}
                     style={{
                       '--stage-accent': stage.accent,
                       '--stage-reveal-delay': `${index * 100}ms`,

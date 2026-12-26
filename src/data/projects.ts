@@ -1,3 +1,211 @@
+export interface KpiMetric {
+  value: string;
+  label: string;
+  detail?: string;
+}
+
+export interface CaseStudyMedia {
+  id: string;
+  type: 'image' | 'video' | 'schema';
+  src?: string;
+  title: string;
+  caption: string;
+  alt?: string;
+}
+
+export interface StarSection {
+  situationTask: string;
+  action: string;
+  result: string;
+}
+
+export interface CaseStudy {
+  id: string;
+  title: string;
+  subtitle: string;
+  badge: string;
+  summary: string;
+  metrics: KpiMetric[];
+  star: StarSection;
+  tradeOffs: string;
+  decisionValue: string;
+  media: CaseStudyMedia[];
+  tools: string[];
+}
+
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: 'corporacion-favorita',
+    title: 'Corporación Favorita — Retail Demand Planning & Supply Chain Analytics',
+    subtitle: 'End-to-end Microsoft Fabric pipeline, ABC × XYZ segmentation, and ontology-grounded Copilot walkthrough.',
+    badge: 'Screenshots & Video Walkthrough (Fabric Trial Ended)',
+    summary:
+      'Multi-store grocery demand planning across 54 stores and 4,036 SKUs, separating true zero-demand days from structural cutoffs to guide perishable replenishment.',
+    metrics: [
+      { value: '125.5M+', label: 'Records', detail: 'Historical sales rows' },
+      { value: '1.07B', label: 'Net Units', detail: 'Full period volume' },
+      { value: '54', label: 'Stores', detail: 'Across store types A–E' },
+      { value: '4,036', label: 'Active Items', detail: '31.9% perishable share' },
+      { value: '52.4%', label: 'WAPE', detail: '-0.21% bias · 82.42% coverage' },
+      { value: '443', label: 'A-Class Watchlist', detail: 'High-volume, variable demand' },
+    ],
+    star: {
+      situationTask:
+        'Balance stockouts against spoilage and overstock across 54 stores and 4,036 SKUs (31.9% perishable) while separating real zero-sales days from structural cutoffs such as store openings or assortment gaps.',
+      action:
+        'Built a Bronze–Silver–Gold Microsoft Fabric pipeline feeding a galaxy schema and the sm_favorita Direct Lake semantic model. Implemented ABC × XYZ segmentation, forecast error decomposition (WAPE, bias, and coverage), store-level profiling, and an ontology-grounded Copilot demo video powered by local FastAPI + Gemini + a 6-rule RDF ontology custom visual.',
+      result:
+        'Delivered differentiated replenishment guidance, prioritized 443 A-class variable-demand SKUs on an operational watchlist, and established clear data boundaries between true demand signals and structural reporting gaps.',
+    },
+    tradeOffs:
+      'Keeping bias near zero (-0.21%) reduces systematic over- or under-ordering at aggregate scale, while SKU-level WAPE (52.4%) highlights where variability requires tighter human review on A-class items.',
+    decisionValue:
+      'Shifts planners from uniform safety-stock rules to tiered replenishment focus—protecting availability on high-velocity staples while curbing waste on volatile perishable SKUs.',
+    media: [
+      {
+        id: 'fav-overview',
+        type: 'image',
+        src: '/projects/favorita/overview.png',
+        title: 'Overview',
+        caption: 'Executive summary tracking 1.07B net units, 52.4% WAPE, 31.9% perishable share, and 4,036 active items across store types and states.',
+        alt: 'Corporación Favorita Power BI Overview dashboard showing net units, WAPE, perishable share, and active items',
+      },
+      {
+        id: 'fav-demand',
+        type: 'image',
+        src: '/projects/favorita/demand-analysis.png',
+        title: 'Demand Analysis',
+        caption: 'Seasonality, weekday shopping peaks, promotional uplift by family, payday index (1.014), and the 2016 earthquake demand spike window.',
+        alt: 'Corporación Favorita Demand Analysis dashboard showing seasonality, promotions, weekday index, and earthquake impact',
+      },
+      {
+        id: 'fav-segmentation',
+        type: 'image',
+        src: '/projects/favorita/item-segmentation.png',
+        title: 'Item Segmentation',
+        caption: 'ABC × XYZ classification matrix isolating 443 A-class items with variable demand (Y/Z) on a priority watchlist.',
+        alt: 'Corporación Favorita Item Segmentation dashboard with ABC x XYZ matrix and A-class priority watchlist',
+      },
+      {
+        id: 'fav-store',
+        type: 'image',
+        src: '/projects/favorita/store-profile.png',
+        title: 'Store Profile',
+        caption: 'Store-level assortment depth, daily traffic, units per transaction, peak-to-average (p95) ratios, and perishable share by store type.',
+        alt: 'Corporación Favorita Store Profile dashboard comparing assortment depth, traffic, and perishable share',
+      },
+      {
+        id: 'fav-forecast',
+        type: 'image',
+        src: '/projects/favorita/forecast-analysis.png',
+        title: 'Forecast Analysis',
+        caption: 'WAPE (52.4%), bias (-0.21%), and forecast coverage (82.42%) decomposed by date, promo status, product family, and demand volatility.',
+        alt: 'Corporación Favorita Forecast Analysis dashboard with WAPE and bias over time and promo breakdown',
+      },
+      {
+        id: 'fav-network',
+        type: 'image',
+        src: '/projects/favorita/network-coverage.png',
+        title: 'Network Coverage',
+        caption: 'Numeric distribution (72.1%), family × store-type coverage matrix, and store reach separating 107 narrow-reach items from 2,098 full-reach SKUs.',
+        alt: 'Corporación Favorita Network Coverage dashboard showing numeric distribution and items by store reach',
+      },
+      {
+        id: 'fav-video',
+        type: 'video',
+        src: '/projects/favorita/agent-answering.mp4',
+        title: 'Agent Answering (Video)',
+        caption: 'Local walkthrough of the ontology-grounded Copilot custom visual powered by FastAPI, Gemini, and a 6-rule RDF ontology answering demand-planning questions.',
+      },
+    ],
+    tools: [
+      'Microsoft Fabric',
+      'Direct Lake',
+      'Galaxy Schema',
+      'Power BI',
+      'DAX',
+      'ABC × XYZ',
+      'FastAPI',
+      'Gemini',
+      'RDF Ontology',
+    ],
+  },
+  {
+    id: 'mta-ridership',
+    title: 'MTA Subway Ridership Analysis & Demand Forecasting',
+    subtitle: 'Lakehouse architecture, daily star schema, recovery tracking, and MLflow-registered 7-day forecasting.',
+    badge: 'Architecture & Report Walkthrough',
+    summary:
+      'Unified transit demand view across 428 subway stations connecting multi-year COVID recovery, calendar seasonality, and spatial concentration to repeatable 7-day forecasts.',
+    metrics: [
+      { value: '224M+', label: 'Hourly Rows', detail: '~12.2B entries' },
+      { value: '428', label: 'Stations', detail: 'Across 5 NYC boroughs' },
+      { value: '4.67M', label: 'Pre-COVID Baseline', detail: '58.80% decline · 70.32% recovery' },
+      { value: '6.2%', label: '7-Day WAPE (System)', detail: '8.8% station · 10.5% fine' },
+    ],
+    star: {
+      situationTask:
+        'Track multi-year transit demand, post-COVID recovery, seasonality, and station concentration across 428 stations while supporting repeatable 7-day forecasting.',
+      action:
+        'Engineered a Bronze–Silver–Gold Lakehouse transforming 224M+ hourly rows into a daily star schema (fact_ridership_daily joined to dim_date, dim_station, and dim_fare_class). Built recovery, calendar, and geographic report views and registered a Poisson gradient boosting forecast in MLflow across 5,136 series.',
+      result:
+        'Delivered a unified operational view linking historical recovery patterns and spatial demand concentration directly to a repeatable 7-day forecast across system, station, and fine-grained levels.',
+    },
+    tradeOffs:
+      'Aggregating hourly entries to a daily star schema keeps reporting fast and interpretable across 428 stations while preserving the granularity needed to forecast 5,136 distinct series.',
+    decisionValue:
+      'Connects long-term recovery context (70.32% of pre-COVID baseline) with short-horizon accuracy (6.2% system WAPE) so transit teams can plan staffing and station operations from one source of truth.',
+    media: [
+      {
+        id: 'mta-overview',
+        type: 'image',
+        src: '/projects/mta/overview.jpg',
+        title: 'Overview',
+        caption: 'High-level ridership dashboard showing monthly trends, borough distribution, fare-group mix, and YoY/YTD momentum.',
+        alt: 'MTA Ridership Analysis Overview dashboard with monthly trends, borough bars, and fare group mix',
+      },
+      {
+        id: 'mta-schema',
+        type: 'schema',
+        title: 'Star Schema (ERD)',
+        caption: 'Daily star schema architecture modeling fact_ridership_daily with conformed dimensions: dim_date, dim_station, and dim_fare_class.',
+      },
+      {
+        id: 'mta-covid',
+        type: 'image',
+        src: '/projects/mta/covid-analysis.jpg',
+        title: 'Covid Analysis',
+        caption: 'Pre-COVID baseline (4.67M avg daily), COVID decline (58.80%), recovery rate (70.32%), borough recovery comparison, and trend view.',
+        alt: 'MTA Covid Impact dashboard showing pre-COVID baseline, decline percentage, and recovery by borough',
+      },
+      {
+        id: 'mta-seasonal',
+        type: 'image',
+        src: '/projects/mta/seasonal-trend.jpg',
+        title: 'Seasonal Trend',
+        caption: 'Monthly seasonality index, weekday vs. weekend splits (54.62% weekend share of weekday), day-of-week profile, and holiday impact (-46.02%).',
+        alt: 'MTA Seasonal Trends dashboard showing weekday vs weekend ridership, seasonality index, and holiday impact',
+      },
+      {
+        id: 'mta-geo',
+        type: 'image',
+        src: '/projects/mta/geoanalysis.jpg',
+        title: 'Geographic Analysis',
+        caption: 'Station-level ridership share across 428 stations (~12.21B total entries), led by Manhattan with top 20 stations generating about 27% of total volume.',
+        alt: 'MTA Geographic Analysis dashboard showing station concentration table and top 20 stations Pareto chart',
+      },
+    ],
+    tools: [
+      'Lakehouse (Bronze–Silver–Gold)',
+      'Star Schema',
+      'Power BI',
+      'Poisson Gradient Boosting',
+      'MLflow',
+      'Time-Series Forecasting',
+    ],
+  },
+];
+
 export interface CaseStudyData {
   overview?: string;
   businessProblem?: string;
