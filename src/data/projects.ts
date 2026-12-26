@@ -503,7 +503,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     organization: "Digital Egypt Pioneers Initiative (DEPI)",
     location: "Online",
     startDate: "July 2026",
-    endDate: "Present",
+    endDate: "Dec 2026",
     description:
       "Intensive practical training covering the end-to-end data analysis workflow, from data preparation and exploration to visualization and business insights.",
     highlights: [
